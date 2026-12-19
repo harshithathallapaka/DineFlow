@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Rasoi Royale API",
+    "description": "DineFlow API v1 examples. Login first, then set the returned token as {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "tableId", "value": "" },
+    { "key": "menuItemId", "value": "" },
+    { "key": "orderId", "value": "" },
+    { "key": "billId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@rasoi.com\",\n  \"password\": \"Password@123\"\n}" },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Public menu",
+      "request": { "method": "GET", "url": "{{baseUrl}}/menu?sort=name&page=1&limit=20" }
+    },
+    {
+      "name": "Check reservation availability",
+      "request": { "method": "GET", "url": "{{baseUrl}}/reservations/availability?date=2026-12-20&time=19%3A00&partySize=4" }
+    },
+    {
+      "name": "Create reservation",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Sharma\",\n  \"phone\": \"+919876543210\",\n  \"email\": \"asha@example.com\",\n  \"date\": \"2026-12-20\",\n  \"time\": \"19:00\",\n  \"partySize\": 4\n}" },
+        "url": "{{baseUrl}}/reservations"
+      }
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"tableId\": \"{{tableId}}\",\n  \"items\": [{ \"menuItem\": \"{{menuItemId}}\", \"qty\": 2, \"instructions\": \"Less spicy\" }],\n  \"notes\": \"Serve starters first\",\n  \"courseSequence\": [\"starters\", \"mains\"]\n}" },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
+      "name": "Create bill",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"serviceChargePct\": 5,\n  \"discount\": { \"type\": \"flat\", \"value\": 0 }\n}" },
+        "url": "{{baseUrl}}/bills"
+      }
+    },
+    {
+      "name": "Record UPI payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"billId\": \"{{billId}}\",\n  \"method\": \"upi\",\n  \"upiRef\": \"RRUPI20261216001\"\n}" },
+        "url": "{{baseUrl}}/payments"
+      }
+    },
+    {
+      "name": "Sales by day",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/reports/sales-by-day?from=2026-12-01&to=2026-12-31"
+      }
+    }
+  ]
+}

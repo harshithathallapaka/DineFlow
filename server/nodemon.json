@@ -1,0 +1,7 @@
+{
+  "watch": ["src"],
+  "ext": "js,json",
+  "ignore": ["src/**/*.test.js", "src/seed/*", "node_modules"],
+  "delay": "600",
+  "signal": "SIGTERM"
+}
